@@ -17,7 +17,27 @@
     <p>Construyendo proyectos web con HTML, CSS, JavaScript y Vue 3.</p>
   </section>
 </main>
+<section aria-labelledby="titulo-contacto">
+  <h2 id="titulo-contacto">Contacto</h2>
+  <form>
+    <div>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" required />
+    </div>
 
+    <div>
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" name="correo" type="email" required />
+    </div>
+
+    <div>
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+    </div>
+
+    <button type="submit">Enviar</button>
+  </form>
+</section>
 <footer>
   <p>Portafolio en construcción - Diciembre 2026</p>
 </footer>
