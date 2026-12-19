@@ -62,3 +62,17 @@ button {
 button:hover {
   background-color: #1d4ed8;
 }
+.grid-habilidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.tarjeta {
+  padding: 0.85rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+}
