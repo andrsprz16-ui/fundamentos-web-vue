@@ -1,4 +1,4 @@
-("app.js conectado correctamente");
+console.log("app.js conectado correctamente");
 // 1. Seleccionar elementos del DOM
 const formulario = document.querySelector("#form-contacto");
 const inputNombre = document.querySelector("#nombre");
@@ -16,10 +16,16 @@ formulario.addEventListener("submit", (event) => {
   const correo = inputCorreo.value.trim();
   const mensaje = inputMensaje.value.trim();
 
-  // 4. Mostrar confirmación en pantalla (DOM)
+    //4. Validacion defensiva: evitar campos con solo espacios en blanco
+    if  (!nombre || !correo || !mensaje) {
+        estadoEnvio.textContent ="Por favor completa todos los campos sin dejar espacios vacíos";
+        estadoEnvio.style.color ="#b91c1c"; // rojo de aviso
+        return;
+}
+  // 5. Mostrar confirmación en pantalla (DOM)
   estadoEnvio.textContent = `¡Gracias, ${nombre}! Recibimos tu mensaje (${correo}).`;
 
-  // 5. Ver los datos en consola y limpiar el formulario
+  // 6. Ver los datos en consola y limpiar el formulario
   console.log({ nombre, correo, mensaje });
   formulario.reset();
 });
