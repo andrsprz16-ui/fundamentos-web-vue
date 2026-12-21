@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portafolio | Andrés Pérez</title>
+<script src="app.js" defer></script>
+<link rel="icon" href="data:,"/>
+
 </head>
 <body>
 <header>
@@ -19,9 +22,11 @@
   </section>
 </main>
 <section aria-labelledby="titulo-contacto">
-  <h2 id="titulo-contacto">Contacto</h2>
-  <form>
+
+    <h2 id="titulo-contacto">Contacto</h2>
+<form id="form-contacto">
     <div>
+
       <label for="nombre">Nombre</label>
       <input id="nombre" name="nombre" type="text" required />
     </div>
@@ -36,8 +41,10 @@
       <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
     </div>
 
-    <button type="submit">Enviar</button>
-  </form>
+    <button type="submit">Enviar</button> 
+    </form>
+    <p id="estado-envio"></p>
+
   <h2> Habilidades en progreso</h2>
   <div class="grid-habilidades">
   <div class="tarjeta">HTML5 Semántico</div>
