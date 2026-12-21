@@ -15,6 +15,7 @@ formulario.addEventListener("submit", (event) => {
   const nombre = inputNombre.value.trim();
   const correo = inputCorreo.value.trim();
   const mensaje = inputMensaje.value.trim();
+  
 
     //4. Validacion defensiva: evitar campos con solo espacios en blanco
     if  (!nombre || !correo || !mensaje) {
@@ -22,6 +23,26 @@ formulario.addEventListener("submit", (event) => {
         estadoEnvio.style.color ="#b91c1c"; // rojo de aviso
         return;
 }
+// 1. Recuperar mensajes previos guardados (o iniciar una lista vacía)
+const mensajesGuardados = JSON.parse(localStorage.getItem("mensajesContacto")) || [];
+
+// 2. Dentro de tu evento submit, después del if (!nombre || !correo || !mensaje):
+const nuevoMensaje = {
+  nombre,
+  correo,
+  mensaje,
+  fecha: new Date().toLocaleString("es-MX")
+};
+
+mensajesGuardados.push(nuevoMensaje);
+localStorage.setItem("mensajesContacto", JSON.stringify(mensajesGuardados));
+
+// 3. Mostrar confirmación en pantalla (DOM)
+estadoEnvio.style.color = "#15803d";
+estadoEnvio.textContent = `¡Gracias, ${nombre}! Mensaje guardado (${mensajesGuardados.length} en total).`;
+
+console.log("Mensajes en localStorage:", mensajesGuardados);
+formulario.reset();
   // 5. Mostrar confirmación en pantalla (DOM)
   estadoEnvio.textContent = `¡Gracias, ${nombre}! Recibimos tu mensaje (${correo}).`;
 
